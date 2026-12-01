@@ -1,0 +1,312 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-md);
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+
+.shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* ===== Sidebar (desktop) ===== */
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--sidebar-width);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-6) var(--space-4);
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+  z-index: 10;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0 var(--space-2);
+  font-size: var(--fs-lg);
+}
+
+.brand__mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-600);
+  color: #fff;
+  font-weight: 700;
+}
+
+.brand__name { font-weight: 500; letter-spacing: -0.01em; }
+.brand__name strong { color: var(--color-primary-600); font-weight: 700; }
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.nav__link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  transition: background var(--transition), color var(--transition);
+}
+
+.nav__link:hover { background: var(--color-bg); color: var(--color-text); }
+
+.nav__link.is-active {
+  background: var(--color-primary-50);
+  color: var(--color-primary-700);
+}
+
+.nav__link:focus-visible,
+.brand:focus-visible {
+  outline: 2px solid var(--color-primary-500);
+  outline-offset: 2px;
+}
+
+.nav__icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sidebar__footer {
+  margin-top: auto;
+  padding: 0 var(--space-2);
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+/* ===== Conteúdo principal ===== */
+.main {
+  margin-left: var(--sidebar-width);
+  padding: var(--space-8);
+  max-width: 1200px;
+  outline: none;
+}
+
+/* ===== Mobile: sidebar vira barra inferior ===== */
+@media (max-width: 768px) {
+  .sidebar {
+    inset: auto 0 0 0;
+    width: 100%;
+    height: var(--bottom-nav-height);
+    flex-direction: row;
+    padding: 0 var(--space-2);
+    border-right: 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .brand, .sidebar__footer { display: none; }
+
+  .nav {
+    flex: 1;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .nav__link {
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    padding: var(--space-2) 0;
+    font-size: 0.6875rem;
+  }
+
+  .main {
+    margin-left: 0;
+    padding: var(--space-4);
+    padding-bottom: calc(var(--bottom-nav-height) + var(--space-6));
+  }
+}
+
+
+/* ============================================================
+   SPRINT 3 — Layouts do Dashboard e dos Orçamentos
+   ============================================================ */
+
+.page-header__controls {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* Dashboard: 4 KPIs + 2 gráficos lado a lado */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.dashboard-charts {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+/* Orçamentos: grid de cards */
+.budget-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-4);
+}
+
+@media (max-width: 1100px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dashboard-charts { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .kpi-grid { gap: var(--space-3); }
+  .page-header__controls { width: 100%; }
+  .page-header__controls .month-picker { flex: 1 1 160px; }
+}
+
+@media (max-width: 480px) {
+  .budget-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+
+/* ============================================================
+   SPRINT 4 — Layouts de Metas e Insights
+   ============================================================ */
+
+/* Metas: grid de cards */
+.goal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--space-4);
+}
+
+/* Dashboard: seção de insights */
+.insights-section { margin-bottom: var(--space-4); }
+.insights-section__header { margin-bottom: var(--space-3); }
+
+.insights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-3);
+}
+
+.insights-grid > .empty-inline { grid-column: 1 / -1; }
+
+@media (max-width: 480px) {
+  .goal-grid { grid-template-columns: minmax(0, 1fr); }
+  .insights-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+
+/* ============================================================
+   SPRINT 5 — Polimento responsivo
+   ============================================================ */
+
+/* Barra inferior respeita a área segura de celulares com "notch"/barra de gestos */
+@media (max-width: 768px) {
+  .sidebar {
+    height: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .main {
+    padding-bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px) + var(--space-6));
+  }
+
+  /* Alvo de toque confortável (>= 44px) */
+  .nav__link { min-height: 48px; }
+  .nav__label { white-space: nowrap; }
+}
+
+/* Modais: aproveitam melhor telas estreitas */
+@media (max-width: 480px) {
+  .modal {
+    width: calc(100vw - 1rem);
+    max-height: calc(100dvh - 1rem);
+  }
+}
+
+/* Respeita quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* ============================================================
+   SPRINT 5 — Impressão / Salvar como PDF
+   ============================================================ */
+
+@media print {
+  @page { margin: 14mm; }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  html, body {
+    background: #fff !important;
+    color: #000;
+    font-size: 11pt;
+  }
+
+  /* Navegação (sidebar no desktop, barra inferior no mobile), ações e modais não saem no papel */
+  .sidebar,
+  .no-print,
+  dialog,
+  .modal { display: none !important; }
+
+  .print-only { display: block !important; }
+
+  /* O conteúdo ocupa a página inteira. As regras de impressão dos componentes
+     (relatório, tabelas, insights) ficam no FIM de components.css: precisam vir
+     depois deles na cascata para vencer estilos de mesma especificidade. */
+  .shell { min-height: 0; }
+
+  .main {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+  }
+
+  a { color: inherit; text-decoration: none; }
+}
